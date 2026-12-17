@@ -1,0 +1,45 @@
+# Qore Relay configuration. Every key can also come from the environment as QORE_RELAY_<KEY>
+# (QORE_RELAY_DOMAIN, QORE_RELAY_UDP_PORTS…), which wins over this file.
+
+# The relay's domain: shares are reached at <code>.relay.example.com. Needs DNS records for relay.example.com and
+# *.relay.example.com pointing at this machine (DNS only, no HTTP proxy in front).
+domain = "relay.example.com"
+
+# QUIC (UDP) listener hosts connect to.
+tunnel = "0.0.0.0:4433"
+# TCP listener for guests' Minecraft connections.
+minecraft = "0.0.0.0:25565"
+# TCP listener for guests' HTTP downloads (resource packs).
+http = "0.0.0.0:80"
+# UDP ports given to shares' UDP targets (voice chat), one per target and share, bound on the minecraft
+# listener's address.
+udp_ports = "24500-24599"
+
+# The ports hosts are told, when the listeners sit behind a port mapping (default: the listeners' own).
+# public_minecraft_port = 25565
+# public_http_port = 80
+
+# The tunnel's certificate (PEM). Without them the relay makes a self-signed one in data_dir at first start and
+# logs its SHA-256 fingerprint for hosts to pin.
+# cert = "/etc/letsencrypt/live/relay.example.com/fullchain.pem"
+# key = "/etc/letsencrypt/live/relay.example.com/privkey.pem"
+
+# Certificate and HTTP cache.
+data_dir = "./data"
+# HTTP cache size in MiB (least recently used files go first; 0 turns the cache off).
+cache_max_mb = 4096
+
+# How long a dropped share's code stays reserved for its host to take back, in seconds.
+resume_s = 300
+
+# Guests' TCP connections (Minecraft and HTTP together) open at once, in all and per address (an IPv6 /64 counts as
+# one address). Further ones are closed at once.
+max_connections = 4096
+max_connections_per_ip = 64
+
+# Who may share. Make a token with `qore-relay token`, uncomment these lines and paste it in (tokens are 32 characters
+# or more). The relay won't start without one. Make one entry per person or machine.
+# [[tokens]]
+# name = "alice"
+# token = "replace-with-the-output-of-qore-relay-token"
+# max_shares = 2

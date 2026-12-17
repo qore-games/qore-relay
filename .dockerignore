@@ -1,0 +1,5 @@
+target
+data
+.git
+relay.toml
+**/*.pem
